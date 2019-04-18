@@ -101,7 +101,11 @@ public class Login{
 | كائنات صفّ | كائنات صفّ      | كائنات صفّ |
 
 [الأمر ربط](https://github.com/RamiManaf/Sofof/wiki/Bind)
+
 [الأمر تحديد](https://github.com/RamiManaf/Sofof/wiki/Select)
+
 [الأمر إلغاء الربط](https://github.com/RamiManaf/Sofof/wiki/Unbind)
+
 [الأمر تحديث](https://github.com/RamiManaf/Sofof/wiki/Update)
+
 [الأمر التقاط](https://github.com/RamiManaf/Sofof/wiki/Capture)
