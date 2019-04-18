@@ -1,6 +1,9 @@
-# Sofof Documentation
-Sofof is a simple and easy Database to save your data.
-## Example:
+# قاعدة بيانات صفوف
+
+صفوف هي قاعدة بيانات سهلة, متنقلة ومتعددة المستخدمين لمبرمجي جافا SE و EE
+
+## Example
+
 ```java
 import org.sofof.command.Bind;
 import org.sofof.permission.User;
@@ -18,5 +21,5 @@ public class Binding {
     }
 }
 ```
-##Overall Documentation
-The overall documentation is located in a doc file in the repository.
+## نقطة البداية
+لتستطيع البدء باستخدام قاعدة بيانات صفوف يمكنك تنزيل آخر إصدار لقاعدة البيانات من  [هنا](https://github.com/RamiManaf/Sofof/releases/) وقراءة [الدليل](https://github.com/RamiManaf/Sofof/wiki/Getting_Started)
