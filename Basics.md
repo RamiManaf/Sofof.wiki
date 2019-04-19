@@ -23,6 +23,7 @@ public class CreateDatabase{
 	}
 }
 ```
+<p dir="rtl" markdown="1">
 وعند فتح المجلد sofofDB ستجد ما في الصورة التالية:
 ![](https://github.com/RamiManaf/Sofof/wiki/images/sofof-db.jpg)
 يحتوي الملفّ binds على إعدادات قاعدة البيانات ومعلوماتٍ خاصةٍ بها.
