@@ -17,3 +17,11 @@
 * إمكانيّة إنشاء الأوامر المختلفة وتنفيذها على قاعدة البيانات.
 
 التالي: [أساسيات قاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Basics)
+
+[العلاقات بين الكائنات](https://github.com/RamiManaf/Sofof/wiki/Objects_Relations)
+
+[أفضل استخدام لقاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Best_Practice)
+
+[أدوات صفوف](https://github.com/RamiManaf/Sofof/wiki/Tools)
+
+[تخصيص صفوف](https://github.com/RamiManaf/Sofof/wiki/Customize)
