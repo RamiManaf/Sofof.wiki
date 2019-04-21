@@ -111,6 +111,8 @@ public class Login{
 
 [الأمر التقاط](https://github.com/RamiManaf/Sofof/wiki/Capture)
 
+[الانتقالات](https://github.com/RamiManaf/Sofof/wiki/Transactions)
+
 ### النصّ التّنفيذيّ
 <p dir="rtl">
 تتلخّص مهمة النصّ التّنفيذيّ في أنّه يقوم بالعمليّات على الكائنات, إذ يمكنك تنفيذ الدّوالّ واستدعاء الحقول, ويتمّ استخدامه مثلما يتمّ استخدام لغة جافا, وهذه قواعد استخدامه:
