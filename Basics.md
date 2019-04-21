@@ -140,3 +140,6 @@ public class Login{
 ```java
 List directors = sess.query(new Select(School.class, "#getDirector()"));
 ```
+[الشّروط](https://github.com/RamiManaf/Sofof/wiki/Conditions)
+
+[المُرَتبات](https://github.com/RamiManaf/Sofof/wiki/Sorting)
