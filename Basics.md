@@ -25,7 +25,9 @@ public class CreateDatabase{
 ```
 <p dir="rtl" markdown="1">
 وعند فتح المجلد sofofDB ستجد ما في الصورة التالية:
-![](https://github.com/RamiManaf/Sofof/wiki/images/sofof-db.jpg)
+
+![](https://github.com/RamiManaf/Sofof/wiki/images/sofof_db.jpg)
+
 يحتوي الملفّ binds على إعدادات قاعدة البيانات ومعلوماتٍ خاصةٍ بها.
 ## ثانيًا: خادم صفوف
 <p dir="rtl" markdown="1">
