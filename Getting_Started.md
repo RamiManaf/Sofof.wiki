@@ -30,6 +30,6 @@
 
 ## صفوف لمبرمجي الويب Java EE
 
-[تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE/Starting_Sofof)
+[تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE_Starting_Sofof)
 
-[مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/JavaEE/TagLib)
+[مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/JavaEE_TagLib)
