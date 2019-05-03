@@ -16,6 +16,8 @@
 * توفّر دعم مباشر لJSP وتوفير وسوم جاهزة للاستخدام.
 * إمكانيّة إنشاء الأوامر المختلفة وتنفيذها على قاعدة البيانات.
 
+## أساسيات صفوف
+
 التالي: [أساسيات قاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Basics)
 
 [العلاقات بين الكائنات](https://github.com/RamiManaf/Sofof/wiki/Objects_Relations)
@@ -25,3 +27,9 @@
 [أدوات صفوف](https://github.com/RamiManaf/Sofof/wiki/Tools)
 
 [تخصيص صفوف](https://github.com/RamiManaf/Sofof/wiki/Customize)
+
+## صفوف لمبرمجي الويب Java EE
+
+[تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE/Starting_Sofof)
+
+[مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/JavaEE/TagLib)
