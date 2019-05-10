@@ -33,4 +33,4 @@
 <p dir="rtl">
 وظيفة إعداد الخادم configureServer هي تنفيذ دالة configure على الخادم
 ووظيفة إعداد الجلسات configureSession هي تنفيذ الدالة الإستاتيكية configure على قاعدة البيانات لإعداد الجلسات
-يمكنك إلقاء نظرة على <a href="https://github.com/RamiManaf/Sofof/wiki/Tools#%D9%85%D9%84%D9%81%D9%91%D8%A7%D8%AA-xml">إعداد صفوف باستخدام ملف XML</a>
+يمكنك إلقاء نظرة على <a href="https://github.com/RamiManaf/Sofof/wiki/Tools_ar#%D9%85%D9%84%D9%81%D9%91%D8%A7%D8%AA-xml">إعداد صفوف باستخدام ملف XML</a>
