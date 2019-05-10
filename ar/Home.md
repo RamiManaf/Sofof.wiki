@@ -1,4 +1,4 @@
-# قاعدة بيانات صفوف
+﻿# قاعدة بيانات صفوف
 
 صفوف هي قاعدة بيانات سهلة, متنقلة ومتعددة المستخدمين لمبرمجي جافا SE و EE
 
@@ -22,4 +22,4 @@ public class Binding {
 }
 ```
 ## نقطة البداية
-لتستطيع البدء باستخدام قاعدة بيانات صفوف يمكنك تنزيل آخر إصدار لقاعدة البيانات من  [هنا](https://github.com/RamiManaf/Sofof/releases/) وقراءة [الدليل](https://github.com/RamiManaf/Sofof/wiki/Getting_Started)
+لتستطيع البدء باستخدام قاعدة بيانات صفوف يمكنك تنزيل آخر إصدار لقاعدة البيانات من  [هنا](https://github.com/RamiManaf/Sofof/releases/) وقراءة [الدليل](https://github.com/RamiManaf/Sofof/wiki/ar/Getting_Started)

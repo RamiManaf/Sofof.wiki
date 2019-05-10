@@ -1,4 +1,4 @@
-# دورة حياة قاعدة البيانات:
+﻿# دورة حياة قاعدة البيانات:
 <p dir="rtl" markdown="1">
 بعد تنزيل قاعدة بيانات صفوف يجب عليك إضافتها إلى مسار الصّفوف ClassPath, بعدها يمكنك استخدامها لإنشاء, تشغيل, تنفيذ الأوامر على قواعد البيانات.
 تتبع صفوف نهجًا كما في باقي قواعد البيانات لاستخدامها, وهذا ما يوضحه المخطّط في الأسفل:
@@ -103,17 +103,17 @@ public class Login{
 | كائنات صفّ | كائنات صفّ      | كائنات صفّ |
 | كائنات صفّ | كائنات صفّ      | كائنات صفّ |
 
-[الأمر ربط](https://github.com/RamiManaf/Sofof/wiki/Bind)
+[الأمر ربط](https://github.com/RamiManaf/Sofof/wiki/ar/Bind)
 
-[الأمر تحديد](https://github.com/RamiManaf/Sofof/wiki/Select)
+[الأمر تحديد](https://github.com/RamiManaf/Sofof/wiki/ar/Select)
 
-[الأمر إلغاء الربط](https://github.com/RamiManaf/Sofof/wiki/Unbind)
+[الأمر إلغاء الربط](https://github.com/RamiManaf/Sofof/wiki/ar/Unbind)
 
-[الأمر تحديث](https://github.com/RamiManaf/Sofof/wiki/Update)
+[الأمر تحديث](https://github.com/RamiManaf/Sofof/wiki/ar/Update)
 
-[الأمر التقاط](https://github.com/RamiManaf/Sofof/wiki/Capture)
+[الأمر التقاط](https://github.com/RamiManaf/Sofof/wiki/ar/Capture)
 
-[الانتقالات](https://github.com/RamiManaf/Sofof/wiki/Transactions)
+[الانتقالات](https://github.com/RamiManaf/Sofof/wiki/ar/Transactions)
 
 ### النصّ التّنفيذيّ
 <p dir="rtl">
@@ -145,6 +145,6 @@ public class Login{
 ```java
 List directors = sess.query(new Select(School.class, "#getDirector()"));
 ```
-[الشّروط](https://github.com/RamiManaf/Sofof/wiki/Conditions)
+[الشّروط](https://github.com/RamiManaf/Sofof/wiki/ar/Conditions)
 
-[المُرَتبات](https://github.com/RamiManaf/Sofof/wiki/Sorting)
+[المُرَتبات](https://github.com/RamiManaf/Sofof/wiki/ar/Sorting)
