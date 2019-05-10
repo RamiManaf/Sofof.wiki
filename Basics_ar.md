@@ -106,17 +106,17 @@ public class Login{
 | كائنات صفّ | كائنات صفّ      | كائنات صفّ |
 | كائنات صفّ | كائنات صفّ      | كائنات صفّ |
 
-[الأمر ربط](https://github.com/RamiManaf/Sofof/wiki/Bind)
+[الأمر ربط](https://github.com/RamiManaf/Sofof/wiki/Bind_ar)
 
-[الأمر تحديد](https://github.com/RamiManaf/Sofof/wiki/Select)
+[الأمر تحديد](https://github.com/RamiManaf/Sofof/wiki/Select_ar)
 
-[الأمر إلغاء الربط](https://github.com/RamiManaf/Sofof/wiki/Unbind)
+[الأمر إلغاء الربط](https://github.com/RamiManaf/Sofof/wiki/Unbind_ar)
 
-[الأمر تحديث](https://github.com/RamiManaf/Sofof/wiki/Update)
+[الأمر تحديث](https://github.com/RamiManaf/Sofof/wiki/Update_ar)
 
-[الأمر التقاط](https://github.com/RamiManaf/Sofof/wiki/Capture)
+[الأمر التقاط](https://github.com/RamiManaf/Sofof/wiki/Capture_ar)
 
-[الانتقالات](https://github.com/RamiManaf/Sofof/wiki/Transactions)
+[الانتقالات](https://github.com/RamiManaf/Sofof/wiki/Transactions_ar)
 
 ### النصّ التّنفيذيّ
 <p dir="rtl">
@@ -148,9 +148,9 @@ public class Login{
 ```java
 List directors = sess.query(new Select(School.class, "#getDirector()"));
 ```
-[الشّروط](https://github.com/RamiManaf/Sofof/wiki/Conditions)
+[الشّروط](https://github.com/RamiManaf/Sofof/wiki/Conditions_ar)
 
-[المُرَتبات](https://github.com/RamiManaf/Sofof/wiki/Sorting)
+[المُرَتبات](https://github.com/RamiManaf/Sofof/wiki/Sorting_ar)
 
 ## استخدام قاعدة بيانات محليّة
 <p dir="rtl" markdown="1">
