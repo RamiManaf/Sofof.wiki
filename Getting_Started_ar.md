@@ -18,18 +18,18 @@
 
 ## أساسيات صفوف
 
-التالي: [أساسيات قاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Basics)
+التالي: [أساسيات قاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Basics_ar)
 
-[العلاقات بين الكائنات](https://github.com/RamiManaf/Sofof/wiki/Objects_Relations)
+[العلاقات بين الكائنات](https://github.com/RamiManaf/Sofof/wiki/Objects_Relations_ar)
 
-[أفضل استخدام لقاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Best_Practice)
+[أفضل استخدام لقاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Best_Practice_ar)
 
-[أدوات صفوف](https://github.com/RamiManaf/Sofof/wiki/Tools)
+[أدوات صفوف](https://github.com/RamiManaf/Sofof/wiki/Tools_ar)
 
-[تخصيص صفوف](https://github.com/RamiManaf/Sofof/wiki/Customize)
+[تخصيص صفوف](https://github.com/RamiManaf/Sofof/wiki/Customize_ar)
 
 ## صفوف لمبرمجي الويب Java EE
 
-[تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE_Starting_Sofof)
+[تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE_Starting_Sofof_ar)
 
-[مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/JavaEE_TagLib)
+[مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/JavaEE_TagLib_ar)
