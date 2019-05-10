@@ -1,4 +1,4 @@
-﻿# نقطة الانطلاق
+# نقطة الانطلاق
 ## بيانات أساسية
 صفوف هو مشروعٌ مفتوح المصدر, ويمكن لأيّ جهةٍ التعديل عليه, فهو مرخّص برخصة وقف العامة, والهدف منه هو تسهيل تخزين البيانات.
 ## مقدمة
@@ -18,18 +18,18 @@
 
 ## أساسيات صفوف
 
-التالي: [أساسيات قاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/ar/Basics)
+التالي: [أساسيات قاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Basics)
 
-[العلاقات بين الكائنات](https://github.com/RamiManaf/Sofof/wiki/ar/Objects_Relations)
+[العلاقات بين الكائنات](https://github.com/RamiManaf/Sofof/wiki/Objects_Relations)
 
-[أفضل استخدام لقاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/ar/Best_Practice)
+[أفضل استخدام لقاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/Best_Practice)
 
-[أدوات صفوف](https://github.com/RamiManaf/Sofof/wiki/ar/Tools)
+[أدوات صفوف](https://github.com/RamiManaf/Sofof/wiki/Tools)
 
-[تخصيص صفوف](https://github.com/RamiManaf/Sofof/wiki/ar/Customize)
+[تخصيص صفوف](https://github.com/RamiManaf/Sofof/wiki/Customize)
 
 ## صفوف لمبرمجي الويب Java EE
 
-[تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/ar/JavaEE/Starting_Sofof)
+[تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE_Starting_Sofof)
 
-[مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/ar/JavaEE/TagLib)
+[مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/JavaEE_TagLib)
