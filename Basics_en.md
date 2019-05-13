@@ -39,10 +39,8 @@ public class ServerStartUp{
 ```
 When you try to start up the server it will read the database configurations from the database folder. Then it will listen to the passed port which is in this cause 6969. As will the Server is a Thread it's configured to be a daemon thread and it will shut down automatically when all threads that aren't daemon. To prevent this you can use the method `setDaemon()` and pass the parameter false to it so it won't close until you shut down the server using the method `shutDown()` else your program won't stop and will work in the background.
 
-### نظام المستخدمين:
-<p dir="rtl" markdown="1">
-لدى صفوف نظام إدارةٍ للمستخدمين يتمّ تعيينه في كلّ مرةٍ يتمّ تشغيل الخادم, ويتألف هذا النّظام من مستخدمين يُعبّر عنهم بالصّفّ User الموجود في الحزمة org.sofof.permission. يتعرّف نظام إدارة المستخدمين على المستخدم من خلال اسم المستخدم وكلمة المرور, ويتمّ تحديدهما من خلال باني الصّفّ User الوحيد الّذي يستقبل اسم المستخدم كمعاملٍ أوّلٍ وكلمة المرور كمعاملٍ ثانيٍ ثمّ يتمّ إضافته للخادم عبر الدالة getUsers().add(), ويكن تحديد صلاحيّات المستخدم عبر النّافذة SofofSecurityManager الّتي تُستخدم مع SecurityManager, وسيتمّ شرحها في فصلٍ كاملٍ لاحقًا , لكن يكفي حتى الآن معرفة أنّه سيُسمح للمستخدم بالقيام بجميع العمليات مادام لم يتمّ تحديد صلاحياته عبر SofofSecurityManager, وهذا مثالٌ يوضّح ما سبق:
-
+### Authentication System:
+Sofof have an authentication system that is prepared each time you want to start the server. This system composed of users which presented by the class _User_ from the package _org.sofof.permission_. It define the user by a username and a password. You can assign the username and the password by creating a new _User_ instance with the only constructor in the class. after that you have to add that instance to the users list in the server `getUsers().add()`. You can specify the permissions to the user by implementing the interface _SofofSecurityManager_. Then you should assign it as a _SecurityManager_ and the server will ask it before answering any command. It has two methods `checkExecutable(User, Executable)` and `checkQuery(User, Query)` that you will implement to write your own conditions on executing the commands and throwing _SecurityException_ when you want to prevent the user from executing or querying. This example will explain how to add a user to the server.
 ```java
 import org.sofof.Server;
 import org.sofof.SofofException;
@@ -58,8 +56,8 @@ public class AdminUser{
 	}
 }
 ```
-## ثالثًا: الجلسات
-<p dir="rtl" markdown="1">
+## Sessions
+After you have prepared the server ,add the users and start the server there is a final step to use the database. This step is starting a _Session_ which will open a connection with the server so you can send the commands for execution. You can start a session using the method `startSession` in the _Database_ instance. The _Database_ constructor has two parameters. The first one is the host that the server is working on and the second is the port that you have chose the server to listen on. The host parameter could be a =n IP number or a domain name.
 بعد إعداد الخادم وإضافة المستخدمين إليه ثمّ تشغيله لم يتبقّى لنا إلّا خطوةٌ واحدةٌ لاستخدام قاعدة البيانات, وتتمثّل هذه الخطوة بفتح اتصالٍ مع الخادم بحيث يتمّ إرسال الأوامر إلى الخادم لتنفيذها, ويسمى هذا الاتصال بالجلسة Session والّتي توجد في الحزمة org.sofof, ولبدء جلسةٍ علينا إنشاء كائن قاعدة بياناتٍ Database ثمّ تنفيذ الدّالّة startSession, ولإنشاء كائن قاعدة بياناتٍ جديدٍ علينا تمرير معاملين, أوّلهما عنوان المضيف, وثانيهما رقم المنفذ, ويمثّل عنوان مضيف قاعدة البيانات عنوان الشّبكة الخاصّ به, فمثلًا يمكن للعنوان أن يكون نطاق الخادم site.com, أو عنوان بروتوكول الشّبكة IP كما في مواقع الويب أو الشّبكات المحلّيّة, أو قد يكون localhost إذا كان الخادم يعمل على نفس الجهاز, أمّا رقم المنفذ فيجب أن يكون نَفسه رقم المنفذ الّذي يعمل عليه الخادم, وبعد إنشاء كائن قاعدة البيانات يجب تنفيذ الدّالّة startSession الّتي تطلب معاملين, أوّلهما هو المستخدم الذي سيتمّ تسجيل الدخول عبره, فإن كان المستخدم غير مسجلٍ عند الخادم ستُطلق الدّالّة الاستثناء SofofException, أمّا الثّاني فهو عن هل سيكون الاتصال بقاعدة البيانات من طبقة الاتصالات المحميّة SSL أم لا, وهناك دالّةٌ أخرى تطلب المستخدم فقط ولن يكون الاتّصال في تلك الحالة من طبقة الاتصالات المحميّة , وبما أنّ الجلسة هي عبارةٌ عن اتّصالٍ مفتوحٍ فيجب إغلاقها بعد الانتهاء من استخدامها عبر الدّالة close, ويمكن فتح الجلسة داخل try-with-resource, وهذا مثالٌ يشرح ذلك:
 
 ```java
