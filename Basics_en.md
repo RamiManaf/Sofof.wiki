@@ -57,9 +57,7 @@ public class AdminUser{
 }
 ```
 ## Sessions
-After you have prepared the server ,add the users and start the server there is a final step to use the database. This step is starting a _Session_ which will open a connection with the server so you can send the commands for execution. You can start a session using the method `startSession` in the _Database_ instance. The _Database_ constructor has two parameters. The first one is the host that the server is working on and the second is the port that you have chose the server to listen on. The host parameter could be a =n IP number or a domain name.
-بعد إعداد الخادم وإضافة المستخدمين إليه ثمّ تشغيله لم يتبقّى لنا إلّا خطوةٌ واحدةٌ لاستخدام قاعدة البيانات, وتتمثّل هذه الخطوة بفتح اتصالٍ مع الخادم بحيث يتمّ إرسال الأوامر إلى الخادم لتنفيذها, ويسمى هذا الاتصال بالجلسة Session والّتي توجد في الحزمة org.sofof, ولبدء جلسةٍ علينا إنشاء كائن قاعدة بياناتٍ Database ثمّ تنفيذ الدّالّة startSession, ولإنشاء كائن قاعدة بياناتٍ جديدٍ علينا تمرير معاملين, أوّلهما عنوان المضيف, وثانيهما رقم المنفذ, ويمثّل عنوان مضيف قاعدة البيانات عنوان الشّبكة الخاصّ به, فمثلًا يمكن للعنوان أن يكون نطاق الخادم site.com, أو عنوان بروتوكول الشّبكة IP كما في مواقع الويب أو الشّبكات المحلّيّة, أو قد يكون localhost إذا كان الخادم يعمل على نفس الجهاز, أمّا رقم المنفذ فيجب أن يكون نَفسه رقم المنفذ الّذي يعمل عليه الخادم, وبعد إنشاء كائن قاعدة البيانات يجب تنفيذ الدّالّة startSession الّتي تطلب معاملين, أوّلهما هو المستخدم الذي سيتمّ تسجيل الدخول عبره, فإن كان المستخدم غير مسجلٍ عند الخادم ستُطلق الدّالّة الاستثناء SofofException, أمّا الثّاني فهو عن هل سيكون الاتصال بقاعدة البيانات من طبقة الاتصالات المحميّة SSL أم لا, وهناك دالّةٌ أخرى تطلب المستخدم فقط ولن يكون الاتّصال في تلك الحالة من طبقة الاتصالات المحميّة , وبما أنّ الجلسة هي عبارةٌ عن اتّصالٍ مفتوحٍ فيجب إغلاقها بعد الانتهاء من استخدامها عبر الدّالة close, ويمكن فتح الجلسة داخل try-with-resource, وهذا مثالٌ يشرح ذلك:
-
+After you have prepared the server ,add the users and start the server there is a final step to use the database. This step is starting a _Session_ which will open a connection with the server so you can send the commands for execution. You can start a session using the method `startSession` in the _Database_ instance. The _Database_ constructor has two parameters. The first one is the host that the server is working on (it could be an IP number or a domain name e.g: localhost, site.com, 127.32.44.1) and the second is the port that you have chose the server to listen on. After that you can call the method `startSession(User, boolean)` where the _User_ object is the user you want to log in with his name and the boolean is if you want to connect throw an SSL connection. If the user wasn't registered in the server the _startSession_ or there is no server listening on that host and port the method will throw an exception. Finally if you finished using the session object you have to close it through `close()` method.
 ```java
 import org.sofof.Server;
 import org.sofof.SofofException;
@@ -81,11 +79,9 @@ public class Login{
 	}
 }
 ```
-## رابعًا: تنفيذ الأوامر
-<p dir="rtl" markdown="1">
-تقسّم الأوامر في صفوف إلى تنفيذيّةٍ Executable واستعلاميّةٍ Query, أمّا التنفيذيّة فمُهمّتها القيام بالعمليّات على الكائنات في قاعدة البيانات, والاستعلاميّة تقوم بالاستعلام عن الكائنات في قاعدة البيانات, ويتمّ تنفيذ الأوامر على قاعدة البيانات من خلال الجلسة, فلتنفيذ أمرٍ تنفيذيٍّ نقوم بتمريره إلى الدالة execute الموجودة في كائن الجلسة والّتي تعيد عدد الكائنات المُتأثّرة بالأمر, أما للاستعلام عن البيانات فنقوم بتمرير الاستعلام إلى الدّالّة query والّتي تعيد قائمةً بالكائنات المُستعلم عنها, وتوجد الأوامر في الحزمة org.sofof.command.
-تعتمد صفوف على أسماء الرّبط في تخزين البيانات, واسم الرّبط هو اسم تربط الكائنات فيه, ويمكن تخزين كائنات أكثر من صفٍّ في نفس اسم الرّبط, ولكي أقرّبها أكثر يمكنني أن أشبّه اسم الرّبط بالجدول في قواعد بيانات SQL, أمّا الأعمدة فتتمثّل في الصّفوف Classes المختلفة المخزّنة في نفس اسم الرّبط.
-
+## Commands
+There is two types of commands _Executable_ and _Query_. The _Executable_ goal is to do processes that change the data in the database and the _Query_ goal is to read the stored data in the database. You can execute the _Executable_ through the method `execute(Executable)` on the _Session_ object and the method should return the int number of effected objects. You can query about objects through passing the _Query_ to the `query(Query)` method and it should return a list of the selected objects. the both _Query_ and _Executable_ implementations are presented under the package _org.sofof.command_.
+Sofof depend on binding names with storing the data. The binding name is a name that you can link objects to it from many classes.
 |           | قاعدة البيانات |           |
 |-----------|----------------|-----------|
 | اسم الرّبط | اسم الرّبط      | اسم الرّبط |
