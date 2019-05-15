@@ -81,28 +81,22 @@ public class Login{
 ```
 ## Commands
 There is two types of commands _Executable_ and _Query_. The _Executable_ goal is to do processes that change the data in the database and the _Query_ goal is to read the stored data in the database. You can execute the _Executable_ through the method `execute(Executable)` on the _Session_ object and the method should return the int number of effected objects. You can query about objects through passing the _Query_ to the `query(Query)` method and it should return a list of the selected objects. the both _Query_ and _Executable_ implementations are presented under the package _org.sofof.command_.
-Sofof depend on binding names with storing the data. The binding name is a name that you can link objects to it from many classes.
-|           | قاعدة البيانات |           |
-|-----------|----------------|-----------|
-| اسم الرّبط | اسم الرّبط      | اسم الرّبط |
-| كائنات صفّ | كائنات صفّ      | كائنات صفّ |
-| كائنات صفّ | كائنات صفّ      | كائنات صفّ |
-| كائنات صفّ | كائنات صفّ      | كائنات صفّ |
+Sofof depend on binding names with storing the data. The binding name is a name that you can link objects to it from many classes e.g: binding Student objects to a "students" binding name. There is no linkage between different binding names.
 
-[الأمر ربط](https://github.com/RamiManaf/Sofof/wiki/Bind_ar)
+[Bind Command](https://github.com/RamiManaf/Sofof/wiki/Bind_en)
 
-[الأمر تحديد](https://github.com/RamiManaf/Sofof/wiki/Select_ar)
+[Select Command](https://github.com/RamiManaf/Sofof/wiki/Select_en)
 
-[الأمر إلغاء الربط](https://github.com/RamiManaf/Sofof/wiki/Unbind_ar)
+[Unbind Command](https://github.com/RamiManaf/Sofof/wiki/Unbind_en)
 
-[الأمر تحديث](https://github.com/RamiManaf/Sofof/wiki/Update_ar)
+[Update Command](https://github.com/RamiManaf/Sofof/wiki/Update_en)
 
-[الأمر التقاط](https://github.com/RamiManaf/Sofof/wiki/Capture_ar)
+[Cupture Command](https://github.com/RamiManaf/Sofof/wiki/Capture_en)
 
-[الانتقالات](https://github.com/RamiManaf/Sofof/wiki/Transactions_ar)
+[Transaction Command](https://github.com/RamiManaf/Sofof/wiki/Transactions_en)
 
-### النصّ التّنفيذيّ
-<p dir="rtl">
+### Executable Expression
+
 تتلخّص مهمة النصّ التّنفيذيّ في أنّه يقوم بالعمليّات على الكائنات, إذ يمكنك تنفيذ الدّوالّ واستدعاء الحقول, ويتمّ استخدامه مثلما يتمّ استخدام لغة جافا, وهذه قواعد استخدامه:
 
 * يجب أن يبدأ أيّ نصٍّ تنفيذيٍّ بالرمز #.
