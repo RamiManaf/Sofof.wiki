@@ -96,13 +96,12 @@ Sofof depend on binding names with storing the data. The binding name is a name 
 [Transaction Command](https://github.com/RamiManaf/Sofof/wiki/Transactions_en)
 
 ### Executable Expression
-
-تتلخّص مهمة النصّ التّنفيذيّ في أنّه يقوم بالعمليّات على الكائنات, إذ يمكنك تنفيذ الدّوالّ واستدعاء الحقول, ويتمّ استخدامه مثلما يتمّ استخدام لغة جافا, وهذه قواعد استخدامه:
-
-* يجب أن يبدأ أيّ نصٍّ تنفيذيٍّ بالرمز #.
-* يمكن كتابة أسماء الدّوالّ والحقول مباشرة.
-* إذا أردت أن تعيد نفس الكائن بدون تنفيذ أي دالة أو استدعاء أي حقل عليه فلا تكتب بعد رمز # أيّ شيءٍ.
-* يشترط كتابة القوسين في حال كتابة اسم دالّةٍ سواءً أكان للدالّة معاملاتٌ أم لا.
+The goal of using the executable expression is doning processes on the objects. You can call methods and fields and it's syntax is similar to Java. This is the executable expression rules:
+* Always start with # symbol
+* You can write the name of the fields and methods directly.
+* If you want to return the value of the object without any effect don't write anything after the # symbol.
+* You have to write two parentheses when you want to call a method after it's name wether the method have a parameters or not.
+* 
 * إذا أردت تنفيذ دالّةٍ أو استدعاء حقلٍ من الكائن الناتج عن تنفيذ دالّةٍ أو من الحقل المستدعى سابقًا فيكفي كتابة نقطةٍ يتبعها اسم الحقل أو الدّالّة (كما في لغة جافا).
 * عند استدعاء دالّةٍ بمعاملاتٍ فيجب وضع لواحق بحسب معاملات الدّالّة, فقد تحتاج لتمرير نصٍّ كنصٍّ, وقد تطلب الدّالّة كائنًا كمعاملٍ فتمرّره على شكل نص أو رقم, لذلك يجب الالتزام بما تطلبه الدّالّة من معاملاتٍ أثناء كتابة اللواحق, وفي حال لم تتم كتابة لاحقة فسيتمّ استخدام أنواع البيانات الافتراضيّة int وfloat للأعداد الّتي تحوي فاصلةً, وهذه هي كلّ لاحقةٍ ونوع البيانات الذي يقابلها.
 
