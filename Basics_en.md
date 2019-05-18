@@ -101,9 +101,8 @@ The goal of using the executable expression is doning processes on the objects. 
 * You can write the name of the fields and methods directly.
 * If you want to return the value of the object without any effect don't write anything after the # symbol.
 * You have to write two parentheses when you want to call a method after it's name wether the method have a parameters or not.
-* 
-* إذا أردت تنفيذ دالّةٍ أو استدعاء حقلٍ من الكائن الناتج عن تنفيذ دالّةٍ أو من الحقل المستدعى سابقًا فيكفي كتابة نقطةٍ يتبعها اسم الحقل أو الدّالّة (كما في لغة جافا).
-* عند استدعاء دالّةٍ بمعاملاتٍ فيجب وضع لواحق بحسب معاملات الدّالّة, فقد تحتاج لتمرير نصٍّ كنصٍّ, وقد تطلب الدّالّة كائنًا كمعاملٍ فتمرّره على شكل نص أو رقم, لذلك يجب الالتزام بما تطلبه الدّالّة من معاملاتٍ أثناء كتابة اللواحق, وفي حال لم تتم كتابة لاحقة فسيتمّ استخدام أنواع البيانات الافتراضيّة int وfloat للأعداد الّتي تحوي فاصلةً, وهذه هي كلّ لاحقةٍ ونوع البيانات الذي يقابلها.
+* If you want to call a method or get a value of a field on the returned value from calling another method or a field you can just write a dot "." then write the method or field name like Java.
+* When calling a method you have to write the method parameters inside the parentheses just like in Java. After that you have to write a letter that specify the type of the parameter in the method defintion e.g: you can pass String to an Object parametered method. If you didn't write any one the default types int and float. This table will show the letters and their meanings.
 
 |                                الشرح                               | الرمز |    الصفّ   |
 |:------------------------------------------------------------------:|:-----:|:---------:|
@@ -117,8 +116,8 @@ The goal of using the executable expression is doning processes on the objects. 
 |                              كائنات صفّ                             |   B   |    Byte   |
 | يمكن كتابتها مع النص أو الحرف أو   الرقم أو الرقم بفاصلة عشرية فقط |   O   |   Object  |
 
-<p dir="rtl">
-إذا كنت تريد تمرير البيانات كبيانات بدائية فيجب كتابة اللاحقة بالأحرف الصغيرة, مثلًا لتمرير int فيجب عليك كتابة اللاحقة I وهكذا.
+If you want to pass the data as a primitive data you can write the previous letters in the small form e.g: for int type you have to write i.
+
 تستخدم بعض الأوامر النّصّ التّنفيذيّ, ولكلٍّ طريقته الخاصّة في استخدامه, فمثلًا أمر التحديد يسمح بتمرير النّصّ التّنفيذيّ عن طريق الباني الثاني, والذي يستقبل صفًّا في المعامل الأوّل والنّصّ في المعامل الثّاني, ويقوم الأمر بتنفيذ النّصّ على جميع الكائنات التي تم اختيارها وسيعيد الناتج من تنفيذ النّصّ عليها, فمثلًا إذا قمنا بتخزين كائنات المدارس جميعها, وأردنا استدعاء مدراء جميع المدارس, حينها سنقوم بكتابة السطر التّالي:
 
 ```java
