@@ -1,6 +1,5 @@
-# الأمر ربط
-<p dir="rtl">
-يستخدم الأمر التّنفيذيّ Bind لربط الكائنات باسم ربطٍ معينٍ, ويمكن لاسم الرّبط أن يكون باللغة العربيّة أو بأيّ لغةٍ أخرى, ويشترط ألّا يحوي أيًا من هذه الرّموز المحصورة بين القوسين ( \ | / * : > < ), ويشترط أيضًا أن تكون جميع الكائنات الّتي تريد حفظها تستخدم النّافذة Serializable هي وجميع حقولها, وأن يكون لها حقلٌ من النّوع الطّويل long وبالاسم serialVersionUID,.
+# Bind
+use _Bind_ executable command to bind objects to a specific binding name. The binding name could be in any text that don't contain any of the signs between the parentheses ( \ | / * : > < ). The binded objects should use the _java.io.Serializable_ interface and have a static field with the type long and the name serialVersionUID that could have a value of any random number.
 للأمر Bind بانيان, أحدهما يستقبل المعامل المتسلسل Varargs Object, والباني الثّاني يستقبل قائمةً كمعامل List, وهذه الطّرق المختلفة مهمّتها الأساسية ربط الكائنات الممرّرة, ولربط الكائنات باسم ربطٍ معيّنٍ يجب استخدام الدّالّة to والّتي تستقبل String الّتي تمثّل اسم الرّبط, وهذا مثالٌ يبيّن ربط نصٍّ باسم الرّبط المنشورات:
 
 ```java
