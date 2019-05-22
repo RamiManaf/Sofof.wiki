@@ -104,29 +104,27 @@ The goal of using the executable expression is doning processes on the objects. 
 * If you want to call a method or get a value of a field on the returned value from calling another method or a field you can just write a dot "." then write the method or field name like Java.
 * When calling a method you have to write the method parameters inside the parentheses just like in Java. After that you have to write a letter that specify the type of the parameter in the method defintion e.g: you can pass String to an Object parametered method. If you didn't write any one the default types int and float. This table will show the letters and their meanings.
 
-|                                الشرح                               | الرمز |    الصفّ   |
-|:------------------------------------------------------------------:|:-----:|:---------:|
-|                    تحاط بإشارتي اقتباس مزدوجتين                    |   S   |   String  |
-|                         تحاط بإشارتي اقتباس                        |   C   | Character |
-|                                                                    |   I   |  Integer  |
-|                    يجب أن تتواجد فاصلة عشرية (.)                   |   F   |   Float   |
-|                              اسم الرّبط                             |   L   |    Long   |
-|                              كائنات صفّ                             |   H   |   Short   |
-|                              كائنات صفّ                             |   D   |   Double  |
-|                              كائنات صفّ                             |   B   |    Byte   |
-| يمكن كتابتها مع النص أو الحرف أو   الرقم أو الرقم بفاصلة عشرية فقط |   O   |   Object  |
+|                        Note                       | Letter |   Class   |
+|:-------------------------------------------------:|:------:|:---------:|
+|             Surround with double quote            |    S   |   String  |
+|                Surround with quote                |    C   | Character |
+|                                                   |    I   |  Integer  |
+|               have one decimal point              |    F   |   Float   |
+|                                                   |    L   |    Long   |
+|                                                   |    H   |   Short   |
+|                                                   |    D   |   Double  |
+|                                                   |    B   |    Byte   |
+| You can use it for  int, float, char, String only |    O   |   Object  |
 
 If you want to pass the data as a primitive data you can write the previous letters in the small form e.g: for int type you have to write i.
-
-تستخدم بعض الأوامر النّصّ التّنفيذيّ, ولكلٍّ طريقته الخاصّة في استخدامه, فمثلًا أمر التحديد يسمح بتمرير النّصّ التّنفيذيّ عن طريق الباني الثاني, والذي يستقبل صفًّا في المعامل الأوّل والنّصّ في المعامل الثّاني, ويقوم الأمر بتنفيذ النّصّ على جميع الكائنات التي تم اختيارها وسيعيد الناتج من تنفيذ النّصّ عليها, فمثلًا إذا قمنا بتخزين كائنات المدارس جميعها, وأردنا استدعاء مدراء جميع المدارس, حينها سنقوم بكتابة السطر التّالي:
+Some commands let you use the executable expression. Each one will execute that expression to achieve certain results that you want e.g: Select command enable you to use executable expression by passing it as a second parameter in the constructor then execute that expression on the selected objects and will return the result from that execution. To obvious that you can imagine that you stored a School objects and you want to select all the principals then you should write the following code:
 
 ```java
 List directors = sess.query(new Select(School.class, "#getDirector()"));
 ```
-[الشّروط](https://github.com/RamiManaf/Sofof/wiki/Conditions_ar)
+[Conditions](https://github.com/RamiManaf/Sofof/wiki/Conditions_en)
 
-[المُرَتبات](https://github.com/RamiManaf/Sofof/wiki/Sorting_ar)
+[Sorters](https://github.com/RamiManaf/Sofof/wiki/Sorting_en)
 
-## استخدام قاعدة بيانات محليّة
-<p dir="rtl" markdown="1">
-يمكنك استخدام الخادم دون فتح أي منفذ في الجهاز, وهي خدمة يوفرها الخادم لاستخدام قاعدة البيانات من خلال كائن الخادم مباشرة, ويتم ذلك عن طريق عدم تمرير قيمة المنفذ لكائن الخادم أو تمرير -1, وتتميز هذه الخدمة بعدم وجود نظام مستخدمين, وتمكنك من تنفيذ الأوامر من خلال الدالتين `execute` و `query`, ويجدر بالذكر أن الخادم سيمنع استخدام هاتين الدالتين في حال فتح منفذًا في الجهاز لإجبار المستخدم على استخدام نظام المستخدمين.
+## Local Database
+You can use the _Server_ without opening any port in the device to execute commands on a database. You can achieve this by passing -1 as a port number or not passing any value to it. This service don't provide the authentication service. After that you can start up the server and call the methods `execute` and `query` to execute commands, but if you want to use them for non local database they will throw an exception.
