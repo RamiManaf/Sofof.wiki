@@ -102,11 +102,12 @@ The goal of using the executable expression is doing processes on the objects. Y
 * If you want to return the value of the object without any effect don't write anything after the # symbol.
 * You have to write two parentheses when you want to call a method after its name whether the method has parameters or not.
 * If you want to call a method or get a value of a field on the returned value from calling another method or a field you can just write a dot "." then write the method or field name like Java.
-* When calling a method you have to write the method parameters inside the parentheses just like in Java. After that you have to write a letter that specifies the type of the parameter in the method definition e.g: you can pass String to an Object parametered method. If you didn't write anyone the default types int and float. This table will show the letters and their meanings.
+* When calling a method you have to write the method parameters inside the parentheses just like in Java. After that you have to write a letter that specifies the type of the parameter in the method definition e.g: you can pass String to an Object parameterized method. If you didn't write anyone the default types int and float. This table will show the letters and their meanings.
+* To access an array element you can use the brackets just like in Java.
 
 | Class     | letter |                       Note                       |
 |-----------|--------|:------------------------------------------------:|
-| String    | S      |            Surround with double quote            |
+| String    | S      |            Surround with double-quote            |
 | Character | C      |                Surround with quote               |
 | Integer   | I      |                                                  |
 | Float     | F      |              have one decimal point              |
