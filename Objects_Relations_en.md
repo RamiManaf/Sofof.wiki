@@ -91,7 +91,7 @@ samer = (Teacher)session.query(teacherBind).get(0);
 Course math = new Course("Math", samer);
 session.execute(new Bind(math));
 samer.setName("Majed");
-session.execute(new Update(samer));
+session.execute(new Update(samer).set(samer));
 System.out.println(session.query(new Select(Course.class).where(new ObjectCondition("getName()", Operation.Equal, "Math"))).get(0).getTeacher().getName());
 //output: Majed
 ```
