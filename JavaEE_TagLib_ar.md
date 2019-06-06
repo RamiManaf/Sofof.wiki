@@ -31,7 +31,6 @@
     </head>
     <body>
         <sofof:session name="main">
-            <sofof:unbind clazz="<%=String.class%>"/>
             <sofof:bind object="<%="Hello JSP from Sofof!"%>"/>
             <sofof:select clazz="<%=String.class%>" var="list"/>
         </sofof:session>
