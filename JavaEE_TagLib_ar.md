@@ -21,7 +21,6 @@
 ## مثال جامع لاستخدام بعض الوسوم
 ```jsp
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@page import="sy.lib.AutoLoad"%>
 <%@taglib  prefix="sofof" uri="http://sofof.org"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -43,4 +42,5 @@
 </html>
 <!-- result :
 Hello JSP from Sofof!
+-->
 ```
