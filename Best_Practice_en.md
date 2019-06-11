@@ -12,13 +12,13 @@ These roles will facilitate your usage to the database and it's very important t
 * It's preferred to define the way that your object data should be written (explained later in this page);
 * Always implement the equals method because many commands depend on it.
 
-تعدّ الخطوات السابقة نتيجة الفهم المتكامل لعمليّة كتابة الكائنات, لذلك فهمها مرتبط بفهم تلك العمليّة, والهدف الأساسيّ من تلك العمليّة كتابة بيانات الصّفّ لتتحوّل لبياناتٍ ثنائيّةٍ, ويكون ذلك عن طريق عدّة خطوات تبدأ بالتأكّد من أنّ الصف يستخدم النافذة Serializable أو أنّ أحدًا من آبائه يستخدمها, ثم يتمّ كتابة جميع حقول التي لم تُسبق بالكلمة transient أو final أو static, ويفضل دائمًا تحديد طريقة الكتابة وذلك عن طريق خطوات بسيطة ومهمّة في نفس الوقت, ويتمّ ذلك عن طريق كتابة دالّتين مسؤولتين عن كتابة وقراءة كائنات الصّفّ وهما readObject الّتي تستقبل ObjectInputStream كمعامل, وتقوم بقراءة بيانات الكائن, و writeObject الّتي تستقبل ObjectOutputStream كمعامل, وتقوم بكتابة بيانات الكائن, فعند تحديدهما ستتمكّن من إضافة وحذف أيّ حقلٍ من الصّفّ بسهولةٍ دون الحاجة لمسح البيانات المخزّنة باستخدام الصّفّ قبل التعديل , أمّا عن كيفيّة كتابة أو قراءة بيانات الكائن فذلك يتمّ عن طريق المعاملات الممررة, فالمعامل ObjectOutputStream في الدّالّة writeObject يحتوي على دوالّ لكتابة شتى أنواع البيانات البدائية والّتي يبدأ اسمها بالكلمة write يتبعها نوع البيانات مثلًا: writeFloat وwriteInt إلخ, وتختلف String عن البقيّة بكونها تكتب بالدالّة writeUTF, وفي حال كون الصّف يحتوي على حقولٍ لكائنات فيمكن كتابة تلك الكائنات عبر الدّالّة writeObject, ونفس الشيء تمامًا في حالة قراءة الكائن, فيتمّ استخدام ObjectInputStream والدّوالّ الّتي تبدأ بالكلمة read.
-<p dir="rtl">
-في حالة عدم تحديد طرق الكتابة والقراءة بنفسك فلن تتمكّن من استرجاع البيانات المخزّنة في الصّفّ قبل التعديل فذلك سيطلق استثناءً, لذلك فإن عمليّة تحديد طريقة القراءة والكتابة مهمّةٌ للمدى الطويل.
-<p dir="rtl">
-عند قراءة الكائن في الدالّة readObject لن يتمّ إنشاء الكائن من الباني الفارغ, لذلك فكل الحقول ستحوي اللا قيمة
-<p dir="rtl">
-هذا المثال يوضح تلك القواعد جميعها.
+The serializing mechanism in sofof is currently implemented using the serializing API from Java. That will let you use many features from that API.
+The serializing starts with the checking of that the class or one of its parents implements the _Serializable_ interface. Then it will write all the fields that aren't final, transient or static. That was the default implementation to the serializing mechanism of any class but you can edit it to have your own serializing mechanism (preferred always). You can implement it for your class by writing the mechanism in `void writeObject(ObjectOutputStream)` method. Using the method parameter _ObjectOutputStream_ you can write your fields in a certain order by passing each of them to the suitable method of the _ObjectOutputStream_ parameter like writeInt, writeLong, writeUTF, writeObject. The writeObject method is used to serialize the class objects but you have to write the opposite mechanism to read the class fields **in the same order** in the `void readObject(ObjectInputStream)`.
+
+If you didn't implement the reading and writing mechanisms you couldn't read the old serialized objects after editing the class (even if you have just written a new method and didn't edit the fields) and that will throw an exception. So, it's very important to implement your mechanism for any class you want to save it in sofof.
+
+When you use the default mechanism or your mechanism in reading the object the constructor won't be called before creating the new instance that you have. So, it's important to know that all your default field values that are written in the constructor will not be applied to your fields.
+This example will show you an ideal class that follows the previous roles:
 
 ```java
 import java.io.IOException;
