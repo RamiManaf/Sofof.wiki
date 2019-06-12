@@ -1,11 +1,11 @@
 # Best Practice
-## Roles to Save Data Safely
-These roles will facilitate your usage to the database and it's very important to follow them in writing any new class.
+## Rules to Save Data Safely
+These rules will facilitate your usage to the database and it's very important to follow them in writing any new class.
 
 * Always implement the _java.io.Serializable_ interface.
 * Always add the static final long serialVersionUID field with a random value.
 * All your classes fields should implement the _Serializable_ interface.
-* It's preferred to use JavaBeans roles in writing your class.
+* It's preferred to use JavaBeans rules in writing your class.
 * If you have a field you don't want to save it write the keyword transient before it only if you didn't define the way that the object data should be written.
 * Use a good structure for your classes to prevent writing the same code many times.
 * Write all the operations you will need it in methods.
@@ -18,7 +18,7 @@ The serializing starts with the checking of that the class or one of its parents
 If you didn't implement the reading and writing mechanisms you couldn't read the old serialized objects after editing the class (even if you have just written a new method and didn't edit the fields) and that will throw an exception. So, it's very important to implement your mechanism for any class you want to save it in sofof.
 
 When you use the default mechanism or your mechanism in reading the object the constructor won't be called before creating the new instance that you have. So, it's important to know that all your default field values that are written in the constructor will not be applied to your fields.
-This example will show you an ideal class that follows the previous roles:
+This example will show you an ideal class that follows the previous rules:
 
 ```java
 import java.io.IOException;
@@ -106,16 +106,11 @@ public class Student implements Serializable {
 }
 ```
 
-<p dir="rtl">
-إن لاحظت, فإن تسلسل كتابة عمليات الكتابة هو نفسه تسلسل عمليات القراءة في الدّالّتين readObject وwriteObject, وهذا الأمر ضروريٌ جدًا.
+## Tricks
+You can do some tricks to avoid problems that you will face in the future when using Sofof. Those are some of them:
 
-## خدعٌ وتحايلٌ
-<p dir="rtl">
-يمكنك التّحايل على بعض المشاكل الّتي قد تواجهك في المستقبل أثناء كتابة الصّفوف الّتي سيتمّ حفظها في قاعدة البيانات, وهذا شرحٌ لأهمّ تلك المشاكل:
-
-### حفظ حقولٍ لا تستخدم النّافذة Serializable
-<p dir="rtl">
-عند بناء الصفوف المعقّدة ستجد أنّ أغلب حقولك لا تستخدم النّافذة Serializable, ويمكن التحايل على تلك المشكلة بتحديد طريقة كتابة وقراءة الكائن ثمّ استخراج البيانات الأساسيّة منه وحفظها, وعند القراءة فتقوم بقراءة البيانات الأساسيّة ثم تحويلها للكائن, فمثلًا خصائص JavaFX أو JavaFX Properties مثل SimpleStringProperty لا تستخدم النّافذة Serializable, ويمكن التحايل على ذلك الأمر في دالّتي قراءة وكتابة الكائن هكذا:
+### Saving Fields That Don't Implement The _Serializable_ Interface
+When you try to build complex classes probably you will face some fields that don't implement the _Serializable_ interface. You can solve that problem by implementing the mechanism of reading and writing the class objects and try to write the serializable core data of that field and then read it to use it to build the unserializable class object. For example: when you want to use a JavaFX Property field like _SimpleStringProperty_ which doesn't implement the _Serializable_ interface you can write a code similar to the following:
 
 ```java
 import java.io.IOException;
@@ -145,9 +140,8 @@ public class Person implements Serializable {
 }
 ```
 
-### إضافة وحذف حقولٍ من الصّفّ
-<p dir="rtl">
-بعد إطلاق مشروعك ورغبتك بتحديث المشروع قد تحتاج لحذف أو إضافة حقل أو أكثر, مما سيتسبب في إطلاق استثناءات أثناء قراءة البيانات القديمة, لكن يمكن التحايل على ذلك إذا كنت قد حددت طرق القراءة والكتابة من البداية, ويتطلب فهم ذلك فهم سبب انطلاق تلك الاستثناءات, فعند حذف حقل ما مثلًا لن يظهر أيّ استثناء (طبعًا في حالة قد تمّ تحديد طرق القراءة والكتابة), لكنّ ذلك الأمر قد يحدث بعض الأخطاء مستقبلًا إن أُضيف مكانه أو بعده حقولٌ أخرى في دالتي القراءة والكتابة, لذلك لتفادي هذا الأمر يمكنك كتابة القيمة الافتراضية لذلك الحقل في دالة الكتابة مثلا: 0, نص فارغ, إلخ, وعند القراءة اقرأ قيمته لكن لا تضعها في أيّ متغيّر (أهملها), أمّا عند إضافة حقلٍ آخر فيجب وضعه في نهاية عمليات الكتابة في دالّة الكتابة, وفي نهاية عمليات القراءة في دالّة القراءة, لكن عندما يقرأ البرنامج البيانات القديمة سيضطر لقراءة الحقل الجديد الغير مسجلٍ, وعندها سيُطلق الاستثناء EOFException, وهذا الاستثناء يطلق عند محاولة القراءة بعدما انتهت البيانات, ولتفادي هذا الاستثناء يمكننا إحاطة جميع الحقول الجديدة بالتركيب try-catch بحيث تلتقط ذلك الاستثناء, ويمكنك في تركيب catch وضع قيم افتراضيّة للحقول الجديدة, وهكذا عندما تقوم دالّة القراءة بقراءة البيانات القديمة سيُطلق الاستثناء وسيتمّ إمساكه بحيث لا يتسبب بإيقاف البرنامج, وهذا مثالٌ على صفٍّ والصّفّ بعد تحديثه:
+### Editing The Class Fields
+After deploying your project and you want to do an update you may want to add or remove a field. This process will make the old serialized objects invalid to the new class. You can avoid that if you implemented the mechanism of writing/reading the class objects from the beginning. This trick requires a good understanding of the reading/writing mechanism of the object data. If you want to remove some fields in the class don't remove the line that read them in the implementation of the reading mechanism but doesn't assign it's value to any variable and pass a default value to the writing mechanism (such as null, 0). If you want to add a new field write it after writing all the old fields and surround it's reading code line with a try-catch(EOFException). That because when you try to read the old serialized objects the reading of the new field will throw an _EOFException_ telling you that this is the end of the data (the new field value doesn't exist in the old object data). The previous tricks are applicable in the projects that you don't want to write update code to the database (e.g: desktop applications). If you have a database for your website or you want to write un update code to your desktop software it's preferred to do other mechanisms to update all the objects at one time. This is an example of the previous trick:
 
 ```java
 import java.io.IOException;
@@ -176,9 +170,7 @@ public class User implements Serializable {
     }
 }
 ```
-
-<p dir="rtl">
-وهذا الصفّ بعد حذف الحقل image وإضافة الحقل nickname:
+This is the class after removing the image field and adding the nickname field:
 
 ```java
 import java.io.EOFException;
@@ -207,7 +199,7 @@ public class User implements Serializable {
     private void writeObject(ObjectOutputStream out) throws IOException {
         out.writeUTF(username);
         out.writeUTF(password);
-        out.writeUTF("");
+        out.writeUTF(null);
         out.writeUTF(nickname);
     }
 }
