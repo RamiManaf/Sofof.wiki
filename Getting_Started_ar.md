@@ -33,3 +33,7 @@
 [تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE_Starting_Sofof_ar)
 
 [مكتبة الوسوم TagLib](https://github.com/RamiManaf/Sofof/wiki/JavaEE_TagLib_ar)
+
+## مطوري صفوف
+
+[تركيب وبناء صفوف](https://github.com/RamiManaf/Sofof/wiki/Sofof_Structure)
