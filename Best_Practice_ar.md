@@ -211,7 +211,7 @@ public class User implements Serializable {
     private void writeObject(ObjectOutputStream out) throws IOException {
         out.writeUTF(username);
         out.writeUTF(password);
-        out.writeUTF("");
+        out.writeUTF(null);
         out.writeUTF(nickname);
     }
 }
