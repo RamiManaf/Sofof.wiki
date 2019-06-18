@@ -25,7 +25,7 @@ public class Binding {
 لتستطيع البدء باستخدام قاعدة بيانات صفوف يمكنك تنزيل آخر إصدار لقاعدة البيانات من  [هنا](https://github.com/RamiManaf/Sofof/releases/) وقراءة [الدليل](https://github.com/RamiManaf/Sofof/wiki/Getting_Started_ar)
 ```xml
 <dependency>
-  <groupId>org.sofof</groupId>
+  <groupId>io.github.ramimanaf</groupId>
   <artifactId>sofof</artifactId>
   <version>2.1.1</version>
 </dependency>
