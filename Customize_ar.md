@@ -53,15 +53,15 @@ class AVG implements Query{
         List students = in.read("students", Student.class);
         LinkedList maps = new LinkedList();
         for(Student student : students){
-            maps.add(new HashMap(){{
-                put("name", student.getName());
-                List<Integer> marks = new Select(Mark.class, "#getMark()").from("marks").where(new ObjectCondition("#getName()", Operation.Equal, student.getName())).query(in);
-                float sum = 0;
-                for(int mark : marks){
-                    sum += mark;
-                }
-                put("avg", sum/marks.size());
-            }});
+            HashMap studentAverage = new HashMap();
+            studentAverage.put("name", student.getName());
+            List<Integer> marks = new Select(Mark.class, "#getMark()").from("marks").where(new ObjectCondition("#getName()", Operation.Equal, student.getName())).query(in);
+            float sum = 0;
+            for(int mark : marks){
+                sum += mark;
+            }
+            studentAverage.put("avg", sum/marks.size());
+            maps.add(studentAverage);
         }
         return maps;
     }
