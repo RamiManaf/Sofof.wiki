@@ -33,16 +33,13 @@ Database.configure();
 Session local = Database.getSession("local");
 ```
 
-## مشغّل صفوف
-<p dir="rtl">
-كما في قواعد البيانات الأخرى فلصفوف مشغّلٌ أيضًا, ويمكن تشغيله من ملف jar الخاص بصفوف مباشرة, وذلك عبر تشغيله من موجّه الأوامر( CMD في Windows مثلًا), وستكون النتيجة كالتّالي:
+## Sofof Runner
+Like the other databases, sofof has a tool that will help you to do some commands on the database. You can start this tool from the console by running the sofof jar file. The result will be like this in the windows cmd:
 
-![مشغل صفوف](https://github.com/RamiManaf/Sofof/wiki/images/sofof_runner.jpg)
+![Sofof runner](https://github.com/RamiManaf/Sofof/wiki/images/sofof_runner.jpg)
 
-<p dir="rtl">
-كما هو واضحٌ من الصورة يمكنك تنفيذ أوامر قاعدة البيانات الأساسيّة, وذلك عن طريق استخدام الأوامر التي طُبعت على شاشة موجّه الأوامر, لكن بالإضافة للأوامر الأساسيّة فللأمرين startServer وstartSession خاصيّة مختلفة, فيمكنك بعد كتابة المعاملات الضروريّة لأحدهما (والتي يمكن عرضها من خلال كتابة اسم الأمر متبوعا بأمر إظهار التعليمات -h) تنفيذ الأوامر باستخدام لغة JavaScript, فعند تنفيذ الأمر startServer سيتم تعيين متغيّرٍ بالاسم server يحوي كائن Server الّذي تمّ إنشاؤه من الأمر startServer لكي تستطيع إضافة المستخدمين له ثمّ تشغيله, وكذلك الأمر بالنّسبة للأمر startSession الّذي يعيّن الكائن session.
+As you can see from the image you can do the main operations on the database. This is using the commands listed on the console. In addition, you can after using the startServer or startSession by passing their required parameters (write -h after the command name to know it's parameters) execute commands on the session or server objects (depends on which command you choose) using the JavaScript language. When you try to run the command startServer the runner will put the Server object in a variable with the name server and the console will start to receive from you the JavaScript scripts to execute it. The same thing when you try to run the startSession command and this will put the Session object in a variable with the name session. You can use any class from sofof directly because all sofof classes are imported.
 
-<p dir="rtl">
-يمكنك الاطلاع أيضًا على 
+You can Look at other useful projects from here:
 
-[عارض صفوف](https://github.com/RamiManaf/Ared-Sofof)
+[Ared Sofof](https://github.com/RamiManaf/Ared-Sofof)
