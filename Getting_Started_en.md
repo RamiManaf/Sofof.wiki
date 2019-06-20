@@ -34,4 +34,4 @@ Next: [Database Basics](https://github.com/RamiManaf/Sofof/wiki/Basics_en)
 
 ## Implementing Sofof
 
-[Sofof Structure](https://github.com/RamiManaf/Sofof/wiki/Sofof_Structure)
+[Implementing Sofof](https://github.com/RamiManaf/Sofof/wiki/Implementing_Sofof)
