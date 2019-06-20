@@ -36,4 +36,4 @@
 
 ## مطوري صفوف
 
-[تركيب وبناء صفوف](https://github.com/RamiManaf/Sofof/wiki/Sofof_Structure)
+[بناء نسخة معدلة من صفوف](https://github.com/RamiManaf/Sofof/wiki/Implementing_Sofof)
