@@ -36,4 +36,4 @@
 
 ## مطوري صفوف
 
-[بناء نسخة معدلة من صفوف](https://github.com/RamiManaf/Sofof/wiki/Implementing_Sofof)
+[بناء نسخة معدلة من صفوف](https://github.com/RamiManaf/Sofof/wiki/Implementing_Sofof_ar)
