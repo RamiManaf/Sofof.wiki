@@ -5,11 +5,11 @@
 ```java
 public class Updating {
     public static void main(String[] args) throws SofofException {
-        Database.createDatabase(new File("sofof"));
         Server s = new Server(new File("sofof"), 6969, false);
+        s.createDatabase();
         s.getUsers().add(new User("rami", "secret"));
         s.startUp();
-        Session sess = new Database("localhost", 6969).startSession(new User("rami", "secret"), false);
+        Session sess = SessionManager.startSession("java:localhost:6969", new User("rami", "secret"), false);
         Student rami = new Student(0, "Rami");
         sess.execute(new Bind(rami).to("students"));
         rami.setName("Hani");
