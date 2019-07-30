@@ -7,18 +7,17 @@
 <sofof
     xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
     xmlns='http://sofof.org/xsd'>
-    <server port="6969" ssl="true">
-        <database path="data" name="sofof-database"/>
+    <server port="6969" database="sofof-database" ssl="true">
         <users>
             <user name="Rami" password="password"/>
             <user name="user2" password="password"/>
         </users>
     </server>
     <sessions>
-        <session name="web" host="website.org" port="7647">
+        <session name="web" url="java:website.org:7647">
             <user name="supervisor5" password="*%55554@"/>
         </session>
-        <session name="local" host=”localhost” port="6969">
+        <session name="local" url=”java:localhost:6969”>
             <user name="Rami" password="password"/>
       </session>
     </sessions>
@@ -26,12 +25,12 @@
 ```
 
 <p dir="rtl">
-يتكوّن ملفّ XML من العقدة الرئيسيّة sofof التي تحمل بعض إعدادات XML المهمّة وقد تتسبب بخطأٍ عند عدم كتابتها, يأتي بعدها العقدتين الرئيسيّتين server وsession. تصف كلتا العقدتين الخادم والجلسات المُعدّة, ويمكن تحميل إعدادات الخادم من ملفّ XML عبر الدّالّة configure, أمّا الجلسات فيتم إعدادها عبر الدّالّة الإستاتيكيّة configure الموجودة في الصّفّ Database, وكما هو واضحٌ من ملفّ XML فإنّ لكلّ جلسةٍ اسمًا يميّزها, ويمكن استدعاء الجلسة بعد إعداد الجلسات بتمرير اسمها إلى الدّالّة الإستاتيكيّة getSession الموجودة في الصّفّ Database أيضًا, وستعيد الدّالّة اللا قيمة في حال كون الجلسة المرتبطة بذلك الاسم غير موجودةً, وهذا مثالٌ يوضّح ذلك:
+يتكوّن ملفّ XML من العقدة الرئيسيّة sofof التي تحمل بعض إعدادات XML المهمّة وقد تتسبب بخطأٍ عند عدم كتابتها, يأتي بعدها العقدتين الرئيسيّتين server وsession. تصف كلتا العقدتين الخادم والجلسات المُعدّة, ويمكن تحميل إعدادات الخادم من ملفّ XML عبر الدّالّة configure, أمّا الجلسات فيتم إعدادها عبر الدّالّة الإستاتيكيّة configure الموجودة في الصّفّ SessionManager, وكما هو واضحٌ من ملفّ XML فإنّ لكلّ جلسةٍ اسمًا يميّزها, ويمكن استدعاء الجلسة بعد إعداد الجلسات بتمرير اسمها إلى الدّالّة الإستاتيكيّة getSession الموجودة في الصّفّ SessionManager أيضًا, وستعيد الدّالّة اللا قيمة في حال كون الجلسة المرتبطة بذلك الاسم غير موجودةً, وهذا مثالٌ يوضّح ذلك:
 
 ```java
 new Server().configure().startUp();
-Database.configure();
-Session local = Database.getSession("local");
+SessionManager.configure();
+Session local = SessionManager.getSession("local");
 ```
 
 ## مشغّل صفوف
