@@ -21,3 +21,11 @@ public class Binding {
 
 ## Where to start?
 To start using sofof database you can download it from  [here](https://github.com/RamiManaf/Sofof/releases/) and read the [documentation](https://github.com/RamiManaf/Sofof/wiki/Getting_Started_en)
+
+```xml
+<dependency>
+  <groupId>io.github.ramimanaf</groupId>
+  <artifactId>sofof</artifactId>
+  <version>3.0.0</version>
+</dependency>
+```
