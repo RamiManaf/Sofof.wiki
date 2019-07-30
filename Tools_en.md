@@ -7,30 +7,29 @@ To prepare the database manually you have to configure the server and start it t
 <sofof
     xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
     xmlns='http://sofof.org/xsd'>
-    <server port="6969" ssl="true">
-        <database path="data" name="sofof-database"/>
+    <server port="6969" database="sofof-database" ssl="true">
         <users>
             <user name="Rami" password="password"/>
-            <user name="Nadeem" password="secrete123"/>
+            <user name="user2" password="password"/>
         </users>
     </server>
     <sessions>
-        <session name="web" host="website.org" port="7647">
-            <user name="supervisor" password="*%55554@"/>
+        <session name="web" url="java:website.org:7647">
+            <user name="supervisor5" password="*%55554@"/>
         </session>
-        <session name="local" host=”localhost” port="6969">
+        <session name="local" url=”java:localhost:6969”>
             <user name="Rami" password="password"/>
       </session>
     </sessions>
 </sofof>
 ```
 
-The XML file is composed of the root node sofof which have some XML settings that you have to write it. The root node has two children. The server node represents the _Server_ configurations and the sessions node represents the _Session_s configurations. You can load the server configuration using the method configure and load the sessions configuration using the static method configure on the _Database_ and it will load the configured sessions. As you can see in the previous code each session has a name. You can get the configured session using the static method `getSession(String)` after passing the session name you have assigned to it in the XML file. This method will return null when there is no session with the passed name. This example shows how to configure the server and the database:
+The XML file is composed of the root node sofof which have some XML settings that you have to write it. The root node has two children. The server node represents the _Server_ configurations and the sessions node represents the _Session_s configurations. You can load the server configuration using the method configure and load the sessions configuration using the static method configure on the _SessionManager_ and it will load the configured sessions. As you can see in the previous code each session has a name. You can get the configured session using the static method `getSession(String name)` on the _SessionManager_ after passing the session name you have assigned to it in the XML file. This method will return null when there is no session with the passed name. This example shows how to configure the server and the database:
 
 ```java
 new Server().configure().startUp();
-Database.configure();
-Session local = Database.getSession("local");
+SessionManager.configure();
+Session local = SessionManager.getSession("local");
 ```
 
 ## Sofof Runner
