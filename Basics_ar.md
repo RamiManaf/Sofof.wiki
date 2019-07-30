@@ -6,17 +6,17 @@
 ![دورة حياة قاعدة البيانات](https://github.com/RamiManaf/Sofof/wiki/images/life_cycle.jpg)
 ## أوّلًا: إنشاء قاعدة البيانات
 <p dir="rtl" markdown="1">
- يتمّ تمثيل قاعدة البيانات بالصّفّ Database في الحزمة org.sofof, ويمكن إنشاء قاعدة البيانات من خلال الدّالّة الإستاتيكيّة createDatabase والّتي تقبل ملفّ قاعدة البيانات غير المُنشأ كمعامل, وإن كان الملفّ الممرّر موجودًا بالفعل ستعيد الدّالّة القيمة خاطئ False ولن تقوم بعمل شيءٍ, أما في غير تلك الحالة فستعيد القيمة صحيح True وستقوم بإنشاء قاعدة البيانات, وفي حال حدوث أي خطأ إدخالٍ وإخراجٍ IO ستطلق الّدالّة الاستثناء SofofException. وهذا مثالٌ يبيّن ذلك:
+ يتمّ تمثيل قاعدة البيانات بالصّفّ Server في الحزمة org.sofof الذي يوفر خدمة إعداد قاعدة البيانات, ويمكن إنشاء قاعدة البيانات من خلال كائن Server تم تمرير ملف قاعدة البيانات إليه من خلال الباني وتنفيذ الدّالّة createDatabase, وإن كان الملفّ الممرّر موجودًا بالفعل ستعيد الدّالّة القيمة خاطئ False ولن تقوم بعمل شيءٍ, أما في غير تلك الحالة فستعيد القيمة صحيح True وستقوم بإنشاء قاعدة البيانات, وفي حال حدوث أي خطأ إدخالٍ وإخراجٍ IO ستطلق الّدالّة الاستثناء SofofException. وهذا مثالٌ يبيّن ذلك:
 
 ```java
 import java.io.File;
 import org.sofof.SofofException;
-import org.sofof.Database;
+import org.sofof.Server;
 
 public class CreateDatabase{
 	public static void main(String[] args){
 		try{
-			Database.createDatabase(new File("C:/Users/LENOVO PC/Desktop/sofofDB"));
+			new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB")).createDatabase();
 		}catch(SofofException ex){
 			System.err.println(ex.getMessage());
 		}
@@ -42,13 +42,13 @@ import org.sofof.SofofException;
 
 public class ServerStartUp{
 	public static void main(String[] args) throws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969);
+		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
 		server.startUp();
 	}
 }
 ```
 <p dir="rtl" markdown="1">
-عند تشغيل الخادم سيقوم بقراءة إعدادات قاعدة البيانات من مجلد قاعدة البيانات, ثم سيستمع إلى المنفذ الممرّر وهو في حالتنا هذه 6969, وبما أنّ الخادم هو Thread ويتمّ وضعه تلقائيًا في حالة الخفيّة Daemon فإنّ الخادم سيُغلق تلقائيًا عند إغلاق جميع الدّوالّ الّتي لا تحمل الصّفة Daemon, ولمنع ذلك يمكننا استخدام الدّالّة setDaemon وتمرير قيمة خاطئٍ لها, وعندها  لن يتمّ إغلاق الخادم تلقائيًا, لذلك يجب عليك عند الانتهاء من استخدام قاعدة البيانات إغلاق الخادم عبر الدالة shutdown وإلّا لن يُغلق البرنامج وسيعمل الخادم في خلفية.
+عند تشغيل الخادم سيقوم بقراءة إعدادات قاعدة البيانات من مجلد قاعدة البيانات, ثم سيستمع إلى المنفذ الممرّر وهو في حالتنا هذه 6969 عبر اتصال غير محمي SSL والذي حددناه من المعامل الثالث في الباني, وبما أنّ الخادم هو Thread ويتمّ وضعه تلقائيًا في حالة الخفيّة Daemon فإنّ الخادم سيُغلق تلقائيًا عند إغلاق جميع الThreads الّتي لا تحمل الصّفة Daemon, ولمنع ذلك يمكننا استخدام الدّالّة setDaemon وتمرير قيمة خاطئٍ لها, وعندها  لن يتمّ إغلاق الخادم تلقائيًا, لذلك يجب عليك عند الانتهاء من استخدام قاعدة البيانات إغلاق الخادم عبر الدالة shutdown وإلّا لن يُغلق البرنامج وسيعمل الخادم في خلفية.
 
 ### نظام المستخدمين:
 <p dir="rtl" markdown="1">
@@ -71,25 +71,23 @@ public class AdminUser{
 ```
 ## ثالثًا: الجلسات
 <p dir="rtl" markdown="1">
-بعد إعداد الخادم وإضافة المستخدمين إليه ثمّ تشغيله لم يتبقّى لنا إلّا خطوةٌ واحدةٌ لاستخدام قاعدة البيانات, وتتمثّل هذه الخطوة بفتح اتصالٍ مع الخادم بحيث يتمّ إرسال الأوامر إلى الخادم لتنفيذها, ويسمى هذا الاتصال بالجلسة Session والّتي توجد في الحزمة org.sofof, ولبدء جلسةٍ علينا إنشاء كائن قاعدة بياناتٍ Database ثمّ تنفيذ الدّالّة startSession, ولإنشاء كائن قاعدة بياناتٍ جديدٍ علينا تمرير معاملين, أوّلهما عنوان المضيف, وثانيهما رقم المنفذ, ويمثّل عنوان مضيف قاعدة البيانات عنوان الشّبكة الخاصّ به, فمثلًا يمكن للعنوان أن يكون نطاق الخادم site.com, أو عنوان بروتوكول الشّبكة IP كما في مواقع الويب أو الشّبكات المحلّيّة, أو قد يكون localhost إذا كان الخادم يعمل على نفس الجهاز, أمّا رقم المنفذ فيجب أن يكون نَفسه رقم المنفذ الّذي يعمل عليه الخادم, وبعد إنشاء كائن قاعدة البيانات يجب تنفيذ الدّالّة startSession الّتي تطلب معاملين, أوّلهما هو المستخدم الذي سيتمّ تسجيل الدخول عبره, فإن كان المستخدم غير مسجلٍ عند الخادم ستُطلق الدّالّة الاستثناء SofofException, أمّا الثّاني فهو عن هل سيكون الاتصال بقاعدة البيانات من طبقة الاتصالات المحميّة SSL أم لا, وهناك دالّةٌ أخرى تطلب المستخدم فقط ولن يكون الاتّصال في تلك الحالة من طبقة الاتصالات المحميّة , وبما أنّ الجلسة هي عبارةٌ عن اتّصالٍ مفتوحٍ فيجب إغلاقها بعد الانتهاء من استخدامها عبر الدّالة close, ويمكن فتح الجلسة داخل try-with-resource, وهذا مثالٌ يشرح ذلك:
+بعد إعداد الخادم وإضافة المستخدمين إليه ثمّ تشغيله لم يتبقّى لنا إلّا خطوةٌ واحدةٌ لاستخدام قاعدة البيانات, وتتمثّل هذه الخطوة بفتح اتصالٍ مع الخادم بحيث يتمّ إرسال الأوامر إلى الخادم لتنفيذها, ويسمى هذا الاتصال بالجلسة Session والّتي توجد في الحزمة org.sofof, ولبدء جلسةٍ علينا تنفيذ الدّالّة الإستاتيكية startSession الموجودة في الصّفّ SessionManager, وتطلب تلك الدّالّة ثلاث معاملات, الأول هو عنوان موفر قاعدة البيانات (الخادم) للاتصال به, ويمتلك هذا العنوان هيكلة معينة تتمثل بثلاثة أجزاء يفصل كل منها نقطتان رأسيّتان, وهي كالتالي serializer:host:port, الSerializer سيتم شرحه لاحقًا وهو يصف طريقة التواصل مع الخادم اكتب java مكانه أما host فهو يمثّل عنوان مضيف قاعدة البيانات (عنوان الشّبكة الخاصّ به), فمثلًا يمكن للعنوان أن يكون نطاق الخادم site.com, أو عنوان بروتوكول الشّبكة IP كما في مواقع الويب أو الشّبكات المحلّيّة, أو قد يكون localhost إذا كان الخادم يعمل على نفس الجهاز, أمّا رقم المنفذ port فيجب أن يكون نَفسه رقم المنفذ الّذي يستمع له الخادم, والمعامل الثاني في الدّالّة startSession هو المستخدم الذي سيتمّ تسجيل الدخول عبره, فإن كان المستخدم غير مسجلٍ عند الخادم ستُطلق الدّالّة الاستثناء SofofException, والمعامل الثّالث فهو عن هل سيكون الاتصال بقاعدة البيانات من طبقة الاتصالات المحميّة SSL أم لا, وبما أنّ الجلسة هي عبارةٌ عن اتّصالٍ مفتوحٍ فيجب إغلاقها بعد الانتهاء من استخدامها عبر الدّالة close, ويمكن فتح الجلسة داخل try-with-resource, وهذا مثالٌ يشرح ذلك:
 
 ```java
 import org.sofof.Server;
 import org.sofof.SofofException;
-import org.sofof.Database;
+import org.sofof.SessionManager;
 import org.sofof.Session;
 import org.sofof.permission.User;
-import org.sofof.permission.AdminRule;
 import java.io.File;
 
 public class Login{
 	public static void main(String[] args) thorws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969);
+		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
 		User rami = new User("rami", "manaf");
 		server.getUsers().add(rami);
 		server.startUp();
-		Database db = new Database("localhost", 6969);
-		Session session = db.startSession(new User("rami", "manaf"), false);
+		Session session = SessionManager.startSession("java:localhost:6969", new User("rami", "manaf"), false);
 		session.close();
 	}
 }
