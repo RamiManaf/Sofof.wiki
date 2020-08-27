@@ -9,7 +9,7 @@ public class Selection {
         s.createDatabase();
         s.getUsers().add(new User("rami", "secret"));
         s.startUp();
-        Session sess = SessionManager.startSession("java:localhost:6969", new User("rami", "secret"), false);
+        Session sess = SessionManager.startSession("sofof:localhost:6969", new User("rami", "secret"), false);
         List<String> posts = sess.query(new Select(String.class).from("المنشورات"));
         for(String post : posts){
             System.out.println(post);
