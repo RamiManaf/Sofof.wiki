@@ -9,7 +9,7 @@ public class Unbinding {
         s.createDatabase();
         s.getUsers().add(new User("rami", "secret"));
         s.startUp();
-        Session sess = SessionManager.startSession("java:localhost:6969", new User("rami", "secret"), false);
+        Session sess = SessionManager.startSession("sofof:localhost:6969", new User("rami", "secret"), false);
         sess.execute(new Unbind(String.class));
         sess.execute(new Unbind("خالد").from("الأعضاء"));
         sess.execute(new Unbind(Arrays.asList("تفاح", "برتقال")).from("الطعام الممنوع"));
