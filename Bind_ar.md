@@ -10,7 +10,7 @@ public class Binding {
         s.createDatabase();
         s.getUsers().add(new User("rami", "secret"));
         s.startUp();
-        try (Session sess = SessionManager.startSession("java:localhost:6969", new User("rami", "secret"), false)) {
+        try (Session sess = SessionManager.startSession("sofof:localhost:6969", new User("rami", "secret"), false)) {
             sess.execute(new Bind("قاعدة بيانات صفوف رائعة").to("المنشورات"));
         }
     }
