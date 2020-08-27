@@ -87,7 +87,7 @@ public class Login{
 		User rami = new User("rami", "manaf");
 		server.getUsers().add(rami);
 		server.startUp();
-		Session session = SessionManager.startSession("java:localhost:6969", new User("rami", "manaf"), false);
+		Session session = SessionManager.startSession("sofof:localhost:6969", new User("rami", "manaf"), false);
 		session.close();
 	}
 }
