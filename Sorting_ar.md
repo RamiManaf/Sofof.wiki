@@ -16,8 +16,9 @@ public class Documentation {
         Server s = new Server(new File("sofof"), 6969, false);
         s.getUsers().add(new User("rami", "secret"));
         s.startUp();
-        Session session = new Database("localhost", 6969).startSession(new User("rami", "secret"));
-        session.query(new Select(Student.class).from("students").sort(new ObjectSorter("#getName()", Order.Aescending)));
+        try (Session sess = SessionManager.startSession("sofof:localhost:6969", new User("rami", "secret"), false)) {
+            session.query(new Select(Student.class).from("students").sort(new ObjectSorter("#getName()", Order.Aescending)));
+        }
     }
 }
 ```
