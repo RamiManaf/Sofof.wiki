@@ -2,9 +2,6 @@
 ## Rules to Save Data Safely
 These rules will facilitate your usage to the database and it's very important to follow them in writing any new class.
 
-* Always implement the _java.io.Serializable_ interface.
-* Always add the static final long serialVersionUID field with a random value.
-* All your classes fields should implement the _Serializable_ interface.
 * It's preferred to use JavaBeans rules in writing your class.
 * If you have a field you don't want to save it write the keyword transient before it only if you didn't define the way that the object data should be written.
 * Use a good structure for your classes to prevent writing the same code many times.
@@ -12,8 +9,7 @@ These rules will facilitate your usage to the database and it's very important t
 * It's preferred to define the way that your object data should be written (explained later in this page);
 * Always implement the equals method because many commands depend on it.
 
-The serializing mechanism in sofof is currently implemented using the serializing API from Java. That will let you use many features from that API.
-The serializing starts with the checking of that the class or one of its parents implements the _Serializable_ interface. Then it will write all the fields that aren't final, transient or static. That was the default implementation to the serializing mechanism of any class but you can edit it to have your own serializing mechanism (preferred always). You can implement it for your class by writing the mechanism in `void writeObject(ObjectOutputStream)` method. Using the method parameter _ObjectOutputStream_ you can write your fields in a certain order by passing each of them to the suitable method of the _ObjectOutputStream_ parameter like writeInt, writeLong, writeUTF, writeObject. The writeObject method is used to serialize the class objects but you have to write the opposite mechanism to read the class fields **in the same order** in the `void readObject(ObjectInputStream)`.
+There is three serializers in sofof. The default serializer is sofof serializer. This serializer saves fields names and values so you can add and remove fields freely. If you decided to use this serializer you have to write a default constructor with no arguments. Sofof serializer also use java serialization API to serialize classes that implements _Serializable_ interface. It's very recommended to use this serializer. Sofof also offers java serializer which is implemented with java serialization api. That will let you use many features from that API. The serializing starts with the checking of that the class or one of its parents implements the _Serializable_ interface. Then it will write all the fields that aren't final, transient or static. That was the default implementation to the serializing mechanism of any class but you can edit it to have your own serializing mechanism (preferred always). You can implement it for your class by writing the mechanism in `void writeObject(ObjectOutputStream)` method. Using the method parameter _ObjectOutputStream_ you can write your fields in a certain order by passing each of them to the suitable method of the _ObjectOutputStream_ parameter like writeInt, writeLong, writeUTF, writeObject. The writeObject method is used to serialize the class objects but you have to write the opposite mechanism to read the class fields **in the same order** in the `void readObject(ObjectInputStream)`.
 
 If you didn't implement the reading and writing mechanisms you couldn't read the old serialized objects after editing the class (even if you have just written a new method and didn't edit the fields) and that will throw an exception. So, it's very important to implement your mechanism for any class you want to save it in sofof.
 
@@ -105,8 +101,9 @@ public class Student implements Serializable {
 
 }
 ```
+The third serializer is json serializer. You can use this to serialize objects to json. This serializer can serialize simple objects that can be written as a json only.
 
-## Tricks
+## Tricks for java serializer
 You can do some tricks to avoid problems that you will face in the future when using Sofof. Those are some of them:
 
 ### Saving Fields That Don't Implement The _Serializable_ Interface
