@@ -8,7 +8,7 @@ public class Updating {
         s.createDatabase();
         s.getUsers().add(new User("rami", "secret"));
         s.startUp();
-        Session sess = SessionManager.startSession("java:localhost:6969", new User("rami", "secret"), false);
+        Session sess = SessionManager.startSession("sofof:localhost:6969", new User("rami", "secret"), false);
         Student rami = new Student(0, "Rami");
         sess.execute(new Bind(rami).to("students"));
         rami.setName("Hani");
