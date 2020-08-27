@@ -7,7 +7,7 @@ public class Unbinding {
         s.createDatabase();
         s.getUsers().add(new User("rami", "secret"));
         s.startUp();
-        Session sess = SessionManager.startSession("java:localhost:6969", new User("rami", "secret"), false);
+        Session sess = SessionManager.startSession("sofof:localhost:6969", new User("rami", "secret"), false);
         sess.execute(new Unbind(String.class));//remove all the String objects from the default binding name
         sess.execute(new Unbind("Rami").from("Memberes"));
         sess.execute(new Unbind(Arrays.asList("Apple", "Orange")).from("Food_List"));
