@@ -15,12 +15,12 @@ import java.io.File;
 public class BooleanConditionTesting {
     public static void main(String[] args) throws SofofException {
         Database.createDatabase(new File("sofof"));
-   Server s = new Server(new File("sofof"), 6969, false);
-   s.getUsers().add(new User("rami", "secret"));
-   s.startUp();
+        Server s = new Server(new File("sofof"), 6969, false);
+        s.getUsers().add(new User("rami", "secret"));
+        s.startUp();
         Session sess = new Database("localhost", 6969).startSession(new User("rami", "secret"), false);
         int affected = sess.execute(new Update(String.class).from("comments").set("unavilabel").where(new BooleanCondition(false)));
-System.out.println(affected);
+        System.out.println(affected);
     }
 }
 //result
