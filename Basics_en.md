@@ -10,13 +10,13 @@ import org.sofof.SofofException;
 import org.sofof.Server;
 
 public class CreateDatabase{
-	public static void main(String[] args){
-		try{
-			new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB")).createDatabase();
-		}catch(SofofException ex){
-			System.err.println(ex.getMessage());
-		}
-	}
+    public static void main(String[] args){
+        try{
+            new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB")).createDatabase();
+        }catch(SofofException ex){
+            System.err.println(ex.getMessage());
+        }
+    }
 }
 ```
 When you try to open the folder sofofDB you will find this:
@@ -24,17 +24,17 @@ When you try to open the folder sofofDB you will find this:
 The binds file contains configurations and information about the database.
 
 ## Sofof Server
-This _Server_ class is the real engine for the database. It's a Thread and it has two constructors. The first has no parameters and the second have three parameters the database folder and the port to listen to on the computer and the connection type (SSL or not). You can start up the server by the method `startUp()` which will throw a _SofofException_ when there is a problem in the IO. This is a simple example of how to start up a server on a certain database.
+This _Server_ class is the real engine for the database. It's a Thread and it has many constructors. One of them has three parameters the database folder and the port to listen to on the computer and the connection type (SSL or not). You can start up the server by the method `startUp()` which will throw a _SofofException_ when there is a problem in the IO. This is a simple example of how to start up a server on a certain database.
 ```java
 import java.io.File;
 import org.sofof.Server;
 import org.sofof.SofofException;
 
 public class ServerStartUp{
-	public static void main(String[] args) throws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
-		server.startUp();
-	}
+    public static void main(String[] args) throws SofofException{
+        Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
+        server.startUp();
+    }
 }
 ```
 When you try to start up the server it will read the database configurations from the database folder. Then it will listen to the passed port which is in this cause 6969. As will the Server is a Thread it's configured to be a daemon thread and it will shut down automatically when all remaining threads aren't daemon. To prevent this you can use the method `setDaemon()` and pass the parameter false to it so it won't close until you shut down the server using the method `shutDown()` else your program won't stop and the _Server_ will work in the background.
@@ -48,12 +48,12 @@ import org.sofof.permission.User;
 import java.io.File;
 
 public class AdminUser{
-	public static void main(String[] args) throws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969);
-		User rami = new User("rami", "manaf");
-		server.getUsers().add(rami);
-		server.startUp();
-	}
+    public static void main(String[] args) throws SofofException{
+        Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969);
+        User rami = new User("rami", "manaf");
+        server.getUsers().add(rami);
+        server.startUp();
+    }
 }
 ```
 ## Sessions
@@ -67,14 +67,14 @@ import org.sofof.permission.User;
 import java.io.File;
 
 public class Login{
-	public static void main(String[] args) thorws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
-		User rami = new User("rami", "manaf");
-		server.getUsers().add(rami);
-		server.startUp();
-		Session session = SessionManager.startSession("sofof:localhost:6969", new User("rami", "manaf"), false);
-		session.close();
-	}
+    public static void main(String[] args) thorws SofofException{
+        Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
+        User rami = new User("rami", "manaf");
+        server.getUsers().add(rami);
+        server.startUp();
+        Session session = SessionManager.startSession("sofof:localhost:6969", new User("rami", "manaf"), false);
+        session.close();
+    }
 }
 ```
 ## Commands
