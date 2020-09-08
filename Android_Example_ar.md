@@ -1,4 +1,4 @@
-<p dir="rtl">هذا مثال لتشغيل صفوف كقاعدة بيانات محلية في أندرويد:</p>
+<p dir="rtl">تم اختبار صفوف لتعمل على 23 api, وهذا مثال لتشغيل صفوف كقاعدة بيانات محلية في أندرويد:</p>
 
 ```java
 public class MainActivity extends AppCompatActivity {
@@ -18,5 +18,14 @@ public class MainActivity extends AppCompatActivity {
             Log.e("", ex.toString());
         }
     }
+}
+```
+
+<p dir="rtl">في ملف build.gradle يجب إضافة compileOptions داخل قسم android بحيث يدعم الكود Java 8</p>
+
+```groovy
+compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
 }
 ```
