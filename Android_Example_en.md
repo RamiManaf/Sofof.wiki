@@ -19,3 +19,12 @@ public class MainActivity extends AppCompatActivity {
     }
 }
 ```
+
+in build.gradle you have to add the following compileOptions to android section to allow use for Java 8 features.
+
+```groovy
+compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+}
+```
