@@ -14,13 +14,13 @@ import org.sofof.SofofException;
 import org.sofof.Server;
 
 public class CreateDatabase{
-	public static void main(String[] args){
-		try{
-			new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB")).createDatabase();
-		}catch(SofofException ex){
-			System.err.println(ex.getMessage());
-		}
-	}
+    public static void main(String[] args){
+        try{
+            new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB")).createDatabase();
+        }catch(SofofException ex){
+            System.err.println(ex.getMessage());
+        }
+    }
 }
 ```
 <p dir="rtl" markdown="1">
@@ -33,7 +33,7 @@ public class CreateDatabase{
 
 ## ثانيًا: خادم صفوف
 <p dir="rtl" markdown="1">
-يقوم خادم صفوف بتوفير خدمات قاعدة البيانات, ويُوجد في الحزمة org.sofof واسمه Server, وهو عبارةٌ عن Thread, وله بانيان, الأوّل بلا معاملاتٍ, والثّاني يطلب معاملين, أوّلهما هو مجلد قاعدة البيانات, والثاني هو رقم المنفذ الّذي سيستمع الخادم له, ويمكن تشغيل الخادم من خلال الدّالّة startUp والّتي قد تطلق الاستثناء SofofException إذا حدثت مشكلة إدخالٍ وإخراجٍ أثناء قراءة إعدادات قاعدة البيانات, وهذا مثالٌ يبين طريقة تشغيل الخادم:
+يقوم خادم صفوف بتوفير خدمات قاعدة البيانات, ويُوجد في الحزمة org.sofof واسمه Server, وهو عبارةٌ عن Thread, وله عدة بناة أحدهم يطلب ثلاث معاملات هم مجلد قاعدة البيانات, رقم المنفذ الّذي سيستمع الخادم له, ونوع الاتصال إن كان محميا SSL أم لا, ويمكن تشغيل الخادم من خلال الدّالّة startUp والّتي قد تطلق الاستثناء SofofException إذا حدثت مشكلة إدخالٍ وإخراجٍ أثناء قراءة إعدادات قاعدة البيانات, وهذا مثالٌ يبين طريقة تشغيل الخادم:
 
 ```java
 import java.io.File;
@@ -41,14 +41,14 @@ import org.sofof.Server;
 import org.sofof.SofofException;
 
 public class ServerStartUp{
-	public static void main(String[] args) throws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
-		server.startUp();
-	}
+    public static void main(String[] args) throws SofofException{
+        Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
+        server.startUp();
+    }
 }
 ```
 <p dir="rtl" markdown="1">
-عند تشغيل الخادم سيقوم بقراءة إعدادات قاعدة البيانات من مجلد قاعدة البيانات, ثم سيستمع إلى المنفذ الممرّر وهو في حالتنا هذه 6969 عبر اتصال غير محمي SSL والذي حددناه من المعامل الثالث في الباني, وبما أنّ الخادم هو Thread ويتمّ وضعه تلقائيًا في حالة الخفيّة Daemon فإنّ الخادم سيُغلق تلقائيًا عند إغلاق جميع الThreads الّتي لا تحمل الصّفة Daemon, ولمنع ذلك يمكننا استخدام الدّالّة setDaemon وتمرير قيمة خاطئٍ لها, وعندها  لن يتمّ إغلاق الخادم تلقائيًا, لذلك يجب عليك عند الانتهاء من استخدام قاعدة البيانات إغلاق الخادم عبر الدالة shutdown وإلّا لن يُغلق البرنامج وسيعمل الخادم في خلفية.
+عند تشغيل الخادم سيقوم بقراءة إعدادات قاعدة البيانات من مجلد قاعدة البيانات, ثم سيستمع إلى المنفذ الممرّر وهو في حالتنا هذه 6969 عبر اتصال غير محمي SSL والذي حددناه من المعامل الثالث في الباني, وبما أنّ الخادم هو Thread ويتمّ وضعه تلقائيًا في حالة الخفيّة Daemon فإنّ الخادم سيُغلق تلقائيًا عند إغلاق جميع الThreads الّتي لا تحمل الصّفة Daemon, ولمنع ذلك يمكننا استخدام الدّالّة setDaemon وتمرير قيمة false لها, وعندها  لن يتمّ إغلاق الخادم تلقائيًا, لذلك يجب عليك عند الانتهاء من استخدام قاعدة البيانات إغلاق الخادم عبر الدالة shutdown وإلّا لن يُغلق البرنامج وسيعمل الخادم في خلفية.
 
 ### نظام المستخدمين:
 <p dir="rtl" markdown="1">
@@ -61,12 +61,12 @@ import org.sofof.permission.User;
 import java.io.File;
 
 public class AdminUser{
-	public static void main(String[] args) throws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969);
-		User rami = new User("rami", "manaf");
-		server.getUsers().add(rami);
-		server.startUp();
-	}
+    public static void main(String[] args) throws SofofException{
+        Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969);
+        User rami = new User("rami", "manaf");
+        server.getUsers().add(rami);
+        server.startUp();
+    }
 }
 ```
 ## ثالثًا: الجلسات
@@ -82,13 +82,13 @@ import org.sofof.permission.User;
 import java.io.File;
 
 public class Login{
-	public static void main(String[] args) thorws SofofException{
-		Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
-		User rami = new User("rami", "manaf");
-		server.getUsers().add(rami);
-		server.startUp();
-		Session session = SessionManager.startSession("sofof:localhost:6969", new User("rami", "manaf"), false);
-		session.close();
+    public static void main(String[] args) thorws SofofException{
+        Server server = new Server(new File("C:/Users/LENOVO PC/Desktop/sofofDB"), 6969, false);
+        User rami = new User("rami", "manaf");
+        server.getUsers().add(rami);
+        server.startUp();
+        Session session = SessionManager.startSession("sofof:localhost:6969", new User("rami", "manaf"), false);
+        session.close();
 	}
 }
 ```
