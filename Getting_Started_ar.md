@@ -28,6 +28,10 @@
 
 [تخصيص صفوف](https://github.com/RamiManaf/Sofof/wiki/Customize_ar)
 
+## صفوف لمبرمجي أندرويد
+
+[مثال لتشغيل صفوف في أندرويد](https://github.com/RamiManaf/Sofof/wiki/Android_Example_ar)
+
 ## صفوف لمبرمجي الويب Java EE
 
 [تشغيل صفوف](https://github.com/RamiManaf/Sofof/wiki/JavaEE_Starting_Sofof_ar)
