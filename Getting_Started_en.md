@@ -26,6 +26,10 @@ Next: [Database Basics](https://github.com/RamiManaf/Sofof/wiki/Basics_en)
 
 [Customizing Sofof](https://github.com/RamiManaf/Sofof/wiki/Customize_en)
 
+## Sofof for Android developers
+
+[Example of using Sofof in Android](https://github.com/RamiManaf/Sofof/wiki/Android_Example_en)
+
 ## Sofof For Web Programmers
 
 [Starting Sofof](https://github.com/RamiManaf/Sofof/wiki/JavaEE_Starting_Sofof_en)
